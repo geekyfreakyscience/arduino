@@ -29,7 +29,8 @@ for folder in sorted(ROOT.iterdir()):
     )
 
     video_match = re.search(
-        r"^\*\*Video:\*\*\s*(https?://\S+)",
+        r"^\*\*(?:YouTube )?Video:\*\*.*?\((https?://[^)\s]+)\)|"
+        r"^\*\*(?:YouTube )?Video:\*\*\s*(https?://\S+)",
         content,
         re.MULTILINE
     )
@@ -41,9 +42,14 @@ for folder in sorted(ROOT.iterdir()):
 
     folder_link = f"./{folder.name}/"
 
+    video_url = None
+
+    if video_match:
+        video_url = video_match.group(1) or video_match.group(2)
+    
     video_link = (
-        f"[Watch video]({video_match.group(1)})"
-        if video_match else "—"
+        f"[Watch video]({video_url})"
+        if video_url else "—"
     )
 
     projects.append(
