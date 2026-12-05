@@ -9,6 +9,7 @@ Source code, Arduino sketches, circuit diagrams and documentation for projects f
 <!-- PROJECTS:START -->
 | # | Project | YouTube Video |
 |---|---|---|
+| 001 | [Arduino Racing Game — Turbo Boost 🏎️🔥](./001-racing-game/) | — |
 <!-- PROJECTS:END -->
 
 ## YouTube Channel
