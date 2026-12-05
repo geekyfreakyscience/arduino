@@ -7,6 +7,8 @@ Source code, Arduino sketches, circuit diagrams and documentation for projects f
 ## Projects
 
 <!-- PROJECTS:START -->
+| # | Project | YouTube Video |
+|---|---|---|
 <!-- PROJECTS:END -->
 
 ## YouTube Channel
