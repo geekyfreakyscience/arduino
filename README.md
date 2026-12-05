@@ -1,2 +1,18 @@
 # GeekyFreaky Science - Arduino Projects
-Arduino sketches, source code and circuit diagrams for projects featured on the GeekyFreaky Science YouTube channel.
+
+Welcome to the official Arduino source code repository of GeekyFreaky Science!
+
+Source code, Arduino sketches, circuit diagrams and documentation for projects featured on our YouTube channel.
+
+## Projects
+
+<!-- PROJECTS:START -->
+<!-- PROJECTS:END -->
+
+## YouTube Channel
+
+[GeekyFreaky Science](https://www.youtube.com/channel/UCdIgNo2-Fv08pP4q0kkm3lw)
+
+---
+
+Stay curious. Keep experimenting!
