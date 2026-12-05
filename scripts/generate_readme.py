@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import re
 
@@ -7,6 +6,43 @@ README = ROOT / "README.md"
 
 START = "<!-- PROJECTS:START -->"
 END = "<!-- PROJECTS:END -->"
+
+YOUTUBE_RE = re.compile(
+    r"https?://(?:www\.|m\.)?"
+    r"(?:"
+    r"youtube\.com/(?:watch\?[^\s)>\]]+|embed/[\w-]+|shorts/[\w-]+|live/[\w-]+)"
+    r"|youtu\.be/[\w-]+(?:\?[^\s)>\]]*)?"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def find_video_url(content: str):
+    lines = content.splitlines()
+
+    # 1. Строки, где упоминается video / youtube
+    for line in lines:
+        low = line.lower()
+        if "video" in low or "youtube" in low:
+            m = YOUTUBE_RE.search(line)
+            if m:
+                return m.group(0)
+
+    # 2. Блок под заголовком вида "## ... YouTube ..." (до следующего заголовка)
+    in_block = False
+    for line in lines:
+        if re.match(r"^#{1,6}\s", line):
+            in_block = "youtube" in line.lower() or "video" in line.lower()
+            continue
+        if in_block:
+            m = YOUTUBE_RE.search(line)
+            if m:
+                return m.group(0)
+
+    # 3. Любая YouTube-ссылка в файле
+    m = YOUTUBE_RE.search(content)
+    return m.group(0) if m else None
+
 
 projects = []
 
@@ -22,35 +58,21 @@ for folder in sorted(ROOT.iterdir()):
     if not project_readme.exists():
         continue
 
-    content = project_readme.read_text(encoding="utf-8")
+    content = project_readme.read_text(encoding="utf-8-sig")
 
-    title_match = re.search(
-        r"^#\s+(.+)$", content, re.MULTILINE
-    )
-
-    video_match = re.search(
-        r"^\*\*(?:YouTube )?Video:\*\*.*?\((https?://[^)\s]+)\)|"
-        r"^\*\*(?:YouTube )?Video:\*\*\s*(https?://\S+)",
-        content,
-        re.MULTILINE
-    )
-
-    title = (
-        title_match.group(1).strip()
-        if title_match else folder.name
-    )
+    title_match = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
+    title = title_match.group(1).strip() if title_match else folder.name
+    title = title.replace("|", "\\|")  # не ломаем таблицу
 
     folder_link = f"./{folder.name}/"
 
-    video_url = None
+    video_url = find_video_url(content)
 
-    if video_match:
-        video_url = video_match.group(1) or video_match.group(2)
-    
-    video_link = (
-        f"[Watch video]({video_url})"
-        if video_url else "—"
-    )
+    if video_url:
+        video_link = f"[Watch video]({video_url})"
+    else:
+        video_link = "—"
+        print(f"::warning::No video found in {folder.name}")
 
     projects.append(
         f"| {folder.name[:3]} | "
@@ -60,7 +82,7 @@ for folder in sorted(ROOT.iterdir()):
 table = "\n".join([
     "| # | Project | YouTube Video |",
     "|---|---|---|",
-    *projects
+    *projects,
 ])
 
 readme = README.read_text(encoding="utf-8")
