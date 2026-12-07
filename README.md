@@ -10,6 +10,7 @@ Source code, Arduino sketches, circuit diagrams and documentation for projects f
 | # | Project | YouTube Video |
 |---|---|---|
 | 001 | [Arduino Racing Game — Turbo Boost 🏎️🔥](./001-racing-game/) | [Watch video](https://www.youtube.com/shorts/343SUBgqqmk) |
+| 002 | [Arduino Dancing Christmas Gnome — Motion Activated Santa! 🎅🎄](./002-dancing-christmas-gnome/) | — |
 <!-- PROJECTS:END -->
 
 ## YouTube Channel
