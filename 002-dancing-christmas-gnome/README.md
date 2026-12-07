@@ -8,7 +8,7 @@ Built from scratch as a DIY electronics and automation project by **GeekyFreaky 
 
 **I Built a MOTION-ACTIVATED Dancing Christmas Gnome with Arduino! 🎅😂**
 
-[Watch the video on YouTube](YOUR_YOUTUBE_SHORT_LINK)
+[Watch the video on YouTube](https://youtube.com/shorts/LjZK9CT6g9k)
 
 ## 🎮 Project Features
 
