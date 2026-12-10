@@ -1,117 +1,96 @@
-# 🎮 Arduino Geometry Dash Inspired Reaction Game
+# Arduino Geometry Dash — Cube & Rocket Mode 🟩🚀
 
-A DIY reaction and speed game built from scratch using Arduino!
+An Arduino-powered mini-game inspired by **Geometry Dash**, featuring cube jump & auto-jump physics, multi-height blocks, a 5-step staircase leading to a second-floor platform, a particle portal, and a rocket mode with top/bottom crystals!
 
-Inspired by the popular Geometry Dash game, this project challenges players to test their reflexes, reaction speed, and timing.
+Built from scratch as a DIY electronics and gaming project for **Arduino Uno**.
 
-I designed and built this game myself, combining Arduino electronics and game development into a fun interactive experience.
+## 🎬 YouTube Short
 
-<p align="center">
-  <img src="images/game.jpg" alt="Arduino Reaction Game" width="600">
-</p>
+**I Built an AWESOME Arduino Geometry Dash Game! 🟩🚀 Cube & Rocket Mode!**
 
-## 🎥 Demo
+[Watch the video on YouTube](https://youtube.com/shorts/J-M3HXDYxsw)
 
-Watch the game in action!
+## 🎮 Game Features
 
-[▶️ Watch the YouTube Shorts Demo](YOUR_YOUTUBE_VIDEO_LINK)
+- **Cube Mode** – Automatic forward motion with single-tap jumps and rapid auto-jumps while holding the touch sensor.
+- **Blocks & Stairs** – Single and double spikes, wide blocks of varying heights, and a 5-step staircase (small, medium, large, medium, small).
+- **Second-Floor Section** – Climb up onto a higher platform right after the staircase, jump over an obstacle on top, and descend back to the ground.
+- **Particle Portal** – After roughly 10 seconds, regular obstacles stop and a particle-emitting portal appears.
+- **Rocket Mode** – Entering the portal transforms the player into a rocket with a cube pilot inside, smooth thrust/gravity control, exhaust flame particles, and crystals on the ceiling and ground.
+- **Non-Blocking Loop** – Uses `millis()` instead of `delay()` for smooth animation and fixed-size arrays suited for Arduino Uno memory.
+- **Score & Game Over** – Live score display, a `GAME OVER` screen, and instant restart on touch.
 
-## ✨ Features
+## 🧰 Hardware Components
 
-- 🎮 Geometry Dash-inspired gameplay
-- ⚡ Fast-paced reaction challenges
-- 🎯 Tests player reflexes and timing
-- 🔧 Built from scratch using Arduino
-- 💻 Custom game logic and programming
-- 🚀 DIY electronics and gaming project
-
-## 🛠️ Hardware
-
-The project uses Arduino and electronic components to create a playable reaction game.
-
-### Components
-
-| Component | Quantity |
-|---|---:|
-| Arduino board | 1 |
-| Display | TBD |
-| Push buttons / Controls | TBD |
-| Jumper wires | TBD |
-| Other electronic components | TBD |
-
-*Update this list with the exact components used in your build.*
+- Arduino Uno or compatible board
+- 128x64 OLED display (SSD1306, I2C, address `0x3C`)
+- TTP223 capacitive touch sensor
+- Jumper wires
+- Breadboard (optional)
 
 ## 🔌 Wiring
 
-Add your wiring diagram here.
+### OLED Display (I2C)
 
-<p align="center">
-  <img src="images/wiring.png" alt="Wiring Diagram" width="600">
-</p>
-
-### Pin Connections
-
-| Arduino Pin | Component |
+| OLED Display | Arduino Uno |
 |---|---|
-| TBD | TBD |
-| TBD | TBD |
-| TBD | TBD |
+| VCC | Compatible power pin for your OLED module (5V or 3.3V) |
+| GND | GND |
+| SDA | A4 |
+| SCL | A5 |
 
-## 💻 Software
+### Touch Sensor
 
-The game is programmed using Arduino (C/C++).
+| TTP223 Sensor | Arduino Pin | Function |
+|---|---|---|
+| VCC | 5V | Power supply |
+| GND | GND | Ground |
+| OUT | D2 | Touch signal (`HIGH` when touched) |
 
-### Requirements
+The sketch uses `INPUT` mode on pin `D2` and detects a touch when the signal is `HIGH`.
 
-- Arduino IDE
-- Compatible Arduino board
-- USB cable
-- Project source code
+> Note: I2C pins may differ on other Arduino boards. Check your board's pinout before connecting the display.
 
-### Installation
+## 📚 Required Libraries
 
-1. Clone or download this repository.
-2. Open the Arduino project in Arduino IDE.
-3. Connect your Arduino board to your computer.
-4. Select the correct board and COM port.
-5. Upload the sketch.
-6. Start playing!
+Install these libraries through the Arduino IDE Library Manager:
 
-## 🎮 How to Play
+- [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library)
+- [Adafruit SSD1306](https://github.com/adafruit/Adafruit-SSD1306)
 
-1. Turn on the Arduino game.
-2. Get ready for the reaction challenge.
-3. Follow the game and react at the right moment.
-4. Try to complete the challenge without making mistakes.
-5. Test your speed and beat your previous result!
+The sketch also uses standard Arduino libraries:
 
-*Adjust these instructions to match the final game mechanics.*
+- Wire
 
-## 📸 Gallery
+## 💻 Source Code
 
-Add photos of your project here.
+Open your game sketch in Arduino IDE (for example, `Geometry-Dash.ino`).
 
-<p align="center">
-  <img src="images/build.jpg" alt="Building the Game" width="400">
-  <img src="images/final-game.jpg" alt="Final Game" width="400">
-</p>
+## 🚀 How to Upload
 
-## 🚀 About This Project
+1. Connect the OLED display and TTP223 touch sensor to your Arduino Uno.
+2. Install the required Adafruit libraries.
+3. Open the sketch in Arduino IDE.
+4. Select **Arduino Uno** as your board.
+5. Select the correct COM port.
+6. Upload the sketch.
+7. Touch the TTP223 sensor to jump and play.
 
-This project was created as a personal DIY electronics and programming experiment.
+## 🕹️ Controls
 
-The goal was to build a fun, playable reaction game using Arduino instead of simply playing a game on a computer.
+| Input | Cube Mode Action | Rocket Mode Action |
+|---|---|---|
+| Tap D2 | Jump | — |
+| Hold D2 | Repeated rapid jumps | Smooth upward thrust (with flame particles) |
+| Release D2 | Fall under gravity | Smooth descent under gravity |
 
-It combines hardware, programming, creativity, and gaming into one project!
+## 🏁 Game Rules
 
-## ⭐ Support
-
-If you like this project, consider giving the repository a ⭐ Star on GitHub!
-
-Feel free to explore the code and build your own version.
+- Jump over spikes and land on top of blocks to climb the 5-step staircase and cross the second-floor obstacle.
+- Enter the portal after ~10 seconds to switch into rocket mode.
+- Avoid hitting spikes, block sides, or top/bottom crystals in rocket mode.
+- When `GAME OVER` appears, touch the sensor to start a new run and beat your score!
 
 ---
 
-**Built with ❤️ and Arduino.**
-
-*Inspired by Geometry Dash. Not affiliated with the original game.*
+**Stay curious. Keep experimenting!** 🧪
