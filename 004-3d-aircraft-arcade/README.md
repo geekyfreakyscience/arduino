@@ -10,7 +10,7 @@ The game uses a custom perspective projection engine to create a 3D-style flying
 
 **3D Aircraft Arcade — Arduino OLED Game**
 
-[Watch the video on YouTube](VIDEO_LINK_HERE)
+[Watch the video on YouTube](https://youtube.com/shorts/xRy16vebqQU)
 
 ## 🎮 Game Features
 
